@@ -18,3 +18,25 @@ The Persistence API relies on the User Management Module to ensure security and 
 For example, an entity created by the user A can be viewed by anyone, but only the “registered users” group can modify it.
 Collections can be created or deleted only by administrator users, but can be viewed by anyone.
 The Persistence API Module is fundamental since it allows to store and retrieve persistence data without any effort, enabling a ready-to-use persistence layer. Moreover, this layer is integrated with an AngularJS library that implements all the methods necessary to give a quicker and simpler access to the persistent data.
+
+
+# CMS Module
+The CMS Module defines the registration, login and logout user pages, using the interface exposed by the User Management Module.
+
+Moreover, it defines a menu and web pages.
+
+The web page can be used to display some simple HTML pages, containing information like institute information, help pages and so on. Each web page can be edit through the administration interface, and each page can be accessed only by a particular set of user groups. In this way, it is possible to restrict the access of a particular page, for example a help page, only to the correct users.
+
+The menu is formed by a set of menu item. Each menu item can link to a cms web page, or to external pages (for example, served by another module). As for web pages, each menu item can be viewed and accessed only by a restricted set of user groups.
+
+The CMS module exposes also an API to include the menu inside other web pages served by other modules. This is extremely important, since it allows a consistence interface through the all web portal.
+From an implementation point of view, the CMS module uses the Persistence API Module to save and retrieve web pages and menu items. In particular, the Web Service API is used from the Administration UI, that is implemented as an AngularJS application. The internal API is used to generate the menu and the page content for the standard user interface.
+
+
+# Mail Module
+The Mail Module is a simple module that exposes a simple API to send emails.
+It is used by other modules, like the User Management Module, to send welcome email or lost-password email.
+
+
+# Theme Module
+The Theme Module simple exposes to other modules a template, to ensure consistency against the whole web portal. Moreover, using a shared theme module, the personalization process of the web portal is simpler and easier.
