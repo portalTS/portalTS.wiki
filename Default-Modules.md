@@ -8,6 +8,10 @@ The Database module defines and manages the connection to the MongoDB database. 
 The Configuration module exposes a simple API to save and retrieve configurations. This module is used by other modules to save preferences and similar.
 The configurations are saved in the database, adding the possibility to scale up the entire portal.
 
+# Logger Module
+The Logger module defines an API for logging. It is based on the NodeJS library [Winston](https://github.com/winstonjs/winston) and it uses multi-transport by default. In details, logs are written inside the 'build/logs/' folder, in a file named 'log.txt'. Logs are also saved in a separate MongoDB database ('portallogs' by default).
+The Logger module also implements an Administration interface, where it is possible to visualize the logs saved in the db, filtering them by level, message and time intervals.
+
 # Users Management Module
 The User Management module implements a complete user management and authentication system, including user registration, login, and administration pages for users management; it also implements role and group concepts, thus introducing the concept of authorization.
 In fact, in the portal, any user has a role and can belong to zero or more groups: this lets any module to restrict the access depending on group, or role membership. 
@@ -24,7 +28,7 @@ The Persistence API relies on the User Management Module to ensure security and 
 
 For example, an entity created by the user A can be viewed by anyone, but only the “registered users” group can modify it.
 Collections can be created or deleted only by administrator users, but can be viewed by anyone.
-The Persistence API Module is fundamental since it allows to store and retrieve persistence data without any effort, enabling a ready-to-use persistence layer. Moreover, this layer is integrated with an AngularJS library that implements all the methods necessary to give a quicker and simpler access to the persistent data.
+The Persistence API Module is fundamental since it allows to store and retrieve persistence data without any effort, enabling a ready-to-use persistence layer, similar to a Backend-As-A-Service. Moreover, this layer is integrated with an AngularJS library that implements all the methods necessary to give a quicker and simpler access to the persistent data.
 
 
 # CMS Module
@@ -47,3 +51,16 @@ It is used by other modules, like the User Management Module, to send welcome em
 
 # Theme Module
 The Theme Module simple exposes to other modules a template, to ensure consistency against the whole web portal. Moreover, using a shared theme module, the personalization process of the web portal is simpler and easier.
+
+# Root Module
+The Root module performs a redirect from the root of the web portal to a chosen path. It is possible to modify its configuration using the Administration interface.
+
+# 404 Module
+The 404 module setups the Express framework in order to manage error pages for 404 or 500. It also print a pretty stack trace.
+
+# Admin Module
+The Admin module manage the Administration interface. It collects information about the installed modules, and provide a uniformed access to the different Administration pages defined in the different modules.
+
+
+# Installer Module
+The Installer module is created to automatically setup a decent installation of PortalTS. It will help you to create the first administrator user, and it automatically generates the basic menus and cms pages.
