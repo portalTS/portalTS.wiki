@@ -1,5 +1,12 @@
+The default modules are a set of modules that comes with the portal. They provide base features, that can be used by your own module.
+
+
 # Database Module
 The Database module defines and manages the connection to the MongoDB database. Despite its simplicity, this module is fundamental and it is used by higher-level modules for the communication with the database. 
+
+# Configurations Module
+The Configuration module exposes a simple API to save and retrieve configurations. This module is used by other modules to save preferences and similar.
+The configurations are saved in the database, adding the possibility to scale up the entire portal.
 
 # Users Management Module
 The User Management module implements a complete user management and authentication system, including user registration, login, and administration pages for users management; it also implements role and group concepts, thus introducing the concept of authorization.
