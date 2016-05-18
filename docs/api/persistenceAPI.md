@@ -1,159 +1,226 @@
-## Functions
+<a name="module_persistenceAPI"></a>
 
-<dl>
-<dt><a href="#getCollections">getCollections(callback:)</a></dt>
-<dd><p>getCollections - returns the list of available collections.</p>
-</dd>
-<dt><a href="#createCollection">createCollection(name:string, callback:)</a></dt>
-<dd><p>createCollection - create a new collection with the specified name. It is necessary to specify the user that perform the action.</p>
-</dd>
-<dt><a href="#deleteCollection">deleteCollection(name:string, callback:)</a></dt>
-<dd><p>deleteCollection - delete the collection with the specified name</p>
-</dd>
-<dt><a href="#searchDocuments">searchDocuments(collectionName:string, where:any, fields:string, pagination:any, callback:(err:any)</a></dt>
-<dd><p>searchDocument - Retrieve documents of the specified collection</p>
-</dd>
-<dt><a href="#getDocument">getDocument(collectionName:string, document_id:string, callback:(err:any)</a></dt>
-<dd><p>getDocument - Retrieve the selected document of the selected collection</p>
-</dd>
-<dt><a href="#createDocument">createDocument(collectionName:string, doc:any, callback:(err:any)</a></dt>
-<dd><p>createDocument - create a new document, saving the selected object</p>
-</dd>
-<dt><a href="#updateDocument">updateDocument(collectionName:string, document_id:string, doc:any, callback:)</a></dt>
-<dd><p>updateDocument - save the modification on an existing document</p>
-</dd>
-<dt><a href="#deleteDocument">deleteDocument(collectionName:string, document_id:string, callback:)</a></dt>
-<dd><p>deleteDocument - delete the specified document inside the specified collection</p>
-</dd>
-<dt><a href="#setDocumentPermission">setDocumentPermission(collectionName:, document_id:string, readable, publicReadable:boolean, writable, publicWritable:boolean, _user:, callback:)</a></dt>
-<dd><p>setDocumentPermission - set the permission of the selected document</p>
-</dd>
-</dl>
+## persistenceAPI
+API for the persistence layer module. This API is intended to be used internally by other server-side modules.
 
-<a name="getCollections"></a>
 
-## getCollections(callback:)
+* [persistenceAPI](#module_persistenceAPI)
+    * [~getCollections(callback)](#module_persistenceAPI..getCollections)
+    * [~createCollection(name, _user, callback)](#module_persistenceAPI..createCollection)
+    * [~deleteCollection(name, callback)](#module_persistenceAPI..deleteCollection)
+    * [~searchDocuments(collectionName, where, fields, pagination, _user, callback)](#module_persistenceAPI..searchDocuments)
+    * [~getDocument(collectionName, document_id, _user, callback)](#module_persistenceAPI..getDocument)
+    * [~createDocument(collectionName, doc, _user, callback)](#module_persistenceAPI..createDocument)
+    * [~updateDocument(collectionName, document_id, doc:any, _user, callback)](#module_persistenceAPI..updateDocument)
+    * [~deleteDocument(collectionName, document_id, _user, callback)](#module_persistenceAPI..deleteDocument)
+    * [~setDocumentPermission(collectionName, document_id, readable, publicReadable, writable, publicWritable, _user, callback)](#module_persistenceAPI..setDocumentPermission)
+    * [~collectionsCallback](#module_persistenceAPI..collectionsCallback) : <code>function</code>
+    * [~collectionCallback](#module_persistenceAPI..collectionCallback) : <code>function</code>
+    * [~errorCallback](#module_persistenceAPI..errorCallback) : <code>function</code>
+    * [~documentsCallback](#module_persistenceAPI..documentsCallback) : <code>function</code>
+    * [~documentCallback](#module_persistenceAPI..documentCallback) : <code>function</code>
+
+<a name="module_persistenceAPI..getCollections"></a>
+
+### persistenceAPI~getCollections(callback)
 getCollections - returns the list of available collections.
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| callback: | <code>type</code> | standard callback function, with parameters err (if any) and the array of available collections |
+| callback | <code>collectionsCallback</code> | standard callback function, with parameters err (if any) and the array of available collections |
 
-<a name="createCollection"></a>
+<a name="module_persistenceAPI..createCollection"></a>
 
-## createCollection(name:string, callback:)
+### persistenceAPI~createCollection(name, _user, callback)
 createCollection - create a new collection with the specified name. It is necessary to specify the user that perform the action.
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name:string | <code>type</code> | the name of the new collection |
-| _user:user.User | <code>type</code> | the user that creates the collection |
-| callback: | <code>type</code> | standard callback function, with the parameters err (if any) and the new collection. |
+| name | <code>string</code> | the name of the new collection |
+| _user | <code>user.User</code> | the user that creates the collection |
+| callback | <code>collectionCallback</code> | standard callback function, with the parameters err (if any) and the new collection. |
 
-<a name="deleteCollection"></a>
+<a name="module_persistenceAPI..deleteCollection"></a>
 
-## deleteCollection(name:string, callback:)
+### persistenceAPI~deleteCollection(name, callback)
 deleteCollection - delete the collection with the specified name
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name:string | <code>type</code> | the name of the collection to delete |
-| callback: | <code>type</code> | standard callback function, with the parameters err (if any) |
+| name | <code>string</code> | the name of the collection to delete |
+| callback | <code>errorCallback</code> | standard callback function, with the parameters err (if any) |
 
-<a name="searchDocuments"></a>
+<a name="module_persistenceAPI..searchDocuments"></a>
 
-## searchDocuments(collectionName:string, where:any, fields:string, pagination:any, callback:(err:any)
-searchDocument - Retrieve documents of the specified collection
+### persistenceAPI~searchDocuments(collectionName, where, fields, pagination, _user, callback)
+searchDocuments - Retrieve documents of the specified collection
 
-**Kind**: global function  
+It is possible to specify:
+
+1. a where clause, in order to filter the results and to return only the needed documents;
+2. the fields to retrieve, performing a projection;
+3. a pagination creteria, in order to retrieve only a part of the results.
+
+
+Example of a pagination object:
+
+```javascript
+{
+    limit: 20,
+    offset: 0
+}
+```
+
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName:string | <code>type</code> | the collection name |
-| where:any | <code>type</code> | the where clause to select documents, following mongodb conventions |
-| fields:string | <code>type</code> | A list of fields to return, separated by comma (null or empty means get everything) |
-| pagination:any | <code>type</code> | An object containing two property: limit, indicating the maximum number of elements to return and offset, indicating the number of elements to skip starting from the first. If null, all documents will be returned |
-| _user:user.User | <code>type</code> | the user that perform the operation |
-| callback:(err:any | <code>type</code> | standard callback function, with the err argument (if any) and retrieving the array of Document |
+| collectionName | <code>string</code> | the collection name |
+| where | <code>any</code> | the where clause to select documents, following mongodb conventions |
+| fields | <code>string</code> | A list of fields to return, separated by comma (null or empty means get everything) |
+| pagination | <code>any</code> | An object containing two property: limit, indicating the maximum number of elements to return and offset, indicating the number of elements to skip starting from the first. If null, all documents will be returned |
+| pagination.limit | <code>Number</code> | maximum number of elements to return |
+| pagination.offser | <code>Number</code> | number of elements to skip starting from the first |
+| _user | <code>user.User</code> | the user that perform the operation |
+| callback | <code>documentsCallback</code> | standard callback function, with the err argument (if any) and retrieving the array of Document |
 
-<a name="getDocument"></a>
+<a name="module_persistenceAPI..getDocument"></a>
 
-## getDocument(collectionName:string, document_id:string, callback:(err:any)
+### persistenceAPI~getDocument(collectionName, document_id, _user, callback)
 getDocument - Retrieve the selected document of the selected collection
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName:string | <code>type</code> | the name of the collection |
-| document_id:string | <code>type</code> | the id of the document to retrieve |
-| _user:user.User | <code>type</code> | the user performing the operation |
-| callback:(err:any | <code>type</code> | standard callback function, with err argument (if any) and the retrieved document. |
+| collectionName | <code>string</code> | the name of the collection |
+| document_id | <code>string</code> | the id of the document to retrieve |
+| _user | <code>user.User</code> | the user performing the operation |
+| callback | <code>documentCallback</code> | standard callback function, with err argument (if any) and the retrieved document. |
 
-<a name="createDocument"></a>
+<a name="module_persistenceAPI..createDocument"></a>
 
-## createDocument(collectionName:string, doc:any, callback:(err:any)
+### persistenceAPI~createDocument(collectionName, doc, _user, callback)
 createDocument - create a new document, saving the selected object
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName:string | <code>type</code> | the name of the collection |
-| doc:any | <code>type</code> | the object to persist |
-| _user:user.User | <code>type</code> | the user that performs the operation |
-| callback:(err:any | <code>type</code> | standard callback, with err (if any) argument and the new document |
+| collectionName | <code>string</code> | the name of the collection |
+| doc | <code>any</code> | the object to persist |
+| _user | <code>user.User</code> | the user that performs the operation |
+| callback | <code>documentCallback</code> | standard callback, with err (if any) argument and the new document |
 
-<a name="updateDocument"></a>
+<a name="module_persistenceAPI..updateDocument"></a>
 
-## updateDocument(collectionName:string, document_id:string, doc:any, callback:)
+### persistenceAPI~updateDocument(collectionName, document_id, doc:any, _user, callback)
 updateDocument - save the modification on an existing document
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName:string | <code>type</code> | the name of the collection |
-| document_id:string | <code>type</code> | the id of the document |
-| doc:any | <code>type</code> | the updated version of the document (only the _payload!) |
-| _user:user.User | <code>type</code> | the user performing the action |
-| callback: | <code>type</code> | stndard callback, with err (if any) argument, and the updated version of the document. |
+| collectionName | <code>string</code> | the name of the collection |
+| document_id | <code>string</code> | the id of the document |
+| doc:any | <code>any</code> | the updated version of the document (only the _payload!) |
+| _user | <code>user.User</code> | the user performing the action |
+| callback | <code>documentCallback</code> | stndard callback, with err (if any) argument, and the updated version of the document. |
 
-<a name="deleteDocument"></a>
+<a name="module_persistenceAPI..deleteDocument"></a>
 
-## deleteDocument(collectionName:string, document_id:string, callback:)
+### persistenceAPI~deleteDocument(collectionName, document_id, _user, callback)
 deleteDocument - delete the specified document inside the specified collection
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName:string | <code>type</code> | the name of the collection |
-| document_id:string | <code>type</code> | the id of the document to remove |
-| _user:user.User | <code>type</code> | the user that performs the action |
-| callback: | <code>type</code> | standard callback function, with the err (if any) argumet. |
+| collectionName | <code>string</code> | the name of the collection |
+| document_id | <code>string</code> | the id of the document to remove |
+| _user | <code>user.User</code> | the user that performs the action |
+| callback | <code>errorCallback</code> | standard callback function, with the err (if any) argumet. |
 
-<a name="setDocumentPermission"></a>
+<a name="module_persistenceAPI..setDocumentPermission"></a>
 
-## setDocumentPermission(collectionName:, document_id:string, readable, publicReadable:boolean, writable, publicWritable:boolean, _user:, callback:)
+### persistenceAPI~setDocumentPermission(collectionName, document_id, readable, publicReadable, writable, publicWritable, _user, callback)
 setDocumentPermission - set the permission of the selected document
 
-**Kind**: global function  
+**Kind**: inner method of <code>[persistenceAPI](#module_persistenceAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| collectionName: | <code>type</code> | string the name of the collection |
-| document_id:string | <code>type</code> | the id of the document to edit |
-| readable | <code>type</code> | an array of groups id that can read the document |
-| publicReadable:boolean | <code>type</code> | if true, the document is public readable |
-| writable | <code>type</code> | an array of groups id that can write the document |
-| publicWritable:boolean | <code>type</code> | if true, the document is public writable |
-| _user: | <code>type</code> | user.User       the user performing the operation |
-| callback: | <code>type</code> | standard callback, with err argument (if any) and the modified document |
+| collectionName | <code>string</code> | the name of the collection |
+| document_id | <code>string</code> | the id of the document to edit |
+| readable | <code>Array</code> | an array of groups id that can read the document |
+| publicReadable | <code>boolean</code> | if true, the document is public readable |
+| writable | <code>Array</code> | an array of groups id that can write the document |
+| publicWritable | <code>boolean</code> | if true, the document is public writable |
+| _user | <code>user.User</code> | the user performing the operation |
+| callback | <code>documentCallback</code> | standard callback, with err argument (if any) and the modified document |
+
+<a name="module_persistenceAPI..collectionsCallback"></a>
+
+### persistenceAPI~collectionsCallback : <code>function</code>
+Callback returning an error and an array of available collections
+
+**Kind**: inner typedef of <code>[persistenceAPI](#module_persistenceAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+| _collections | <code>Array.&lt;collection.Collection&gt;</code> | the array of available collections |
+
+<a name="module_persistenceAPI..collectionCallback"></a>
+
+### persistenceAPI~collectionCallback : <code>function</code>
+Callback returning an error and a collection
+
+**Kind**: inner typedef of <code>[persistenceAPI](#module_persistenceAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+| _collection | <code>collection.Collection</code> | the collection |
+
+<a name="module_persistenceAPI..errorCallback"></a>
+
+### persistenceAPI~errorCallback : <code>function</code>
+Callback returning an error if any
+
+**Kind**: inner typedef of <code>[persistenceAPI](#module_persistenceAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+
+<a name="module_persistenceAPI..documentsCallback"></a>
+
+### persistenceAPI~documentsCallback : <code>function</code>
+Callback returning an error and an array of documents
+
+**Kind**: inner typedef of <code>[persistenceAPI](#module_persistenceAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+| _documents | <code>Array.&lt;document.Document&gt;</code> | the array of documents |
+
+<a name="module_persistenceAPI..documentCallback"></a>
+
+### persistenceAPI~documentCallback : <code>function</code>
+Callback returning an error and a document
+
+**Kind**: inner typedef of <code>[persistenceAPI](#module_persistenceAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+| _document | <code>document.Document</code> | the document |
 

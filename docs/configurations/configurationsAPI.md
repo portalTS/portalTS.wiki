@@ -1,51 +1,74 @@
-## Functions
+<a name="module_configurationsAPI"></a>
 
-<dl>
-<dt><a href="#getConfiguration">getConfiguration(name:string, callback)</a></dt>
-<dd><p>getConfiguration - returns a configuration object with the selected name</p>
-</dd>
-<dt><a href="#saveConfigruation">saveConfigruation(name:string, config:any, callback)</a></dt>
-<dd><p>saveConfigruation - save or update a configuration object with the selected name</p>
-</dd>
-<dt><a href="#removeConfiguration">removeConfiguration(name:string, callback)</a></dt>
-<dd><p>removeConfiguration - removes (if exsists) the configuration object with the selected name</p>
-</dd>
-</dl>
+## configurationsAPI
+API for the configurations module.
+The Configurations Module allows to save and retrieve configurations stored in the database.
 
-<a name="getConfiguration"></a>
 
-## getConfiguration(name:string, callback)
+* [configurationsAPI](#module_configurationsAPI)
+    * [~getConfiguration(name, callback)](#module_configurationsAPI..getConfiguration)
+    * [~saveConfigruation(name, config, callback)](#module_configurationsAPI..saveConfigruation)
+    * [~removeConfiguration(name, callback)](#module_configurationsAPI..removeConfiguration)
+    * [~configurationCallback](#module_configurationsAPI..configurationCallback) : <code>function</code>
+    * [~errorCallback](#module_configurationsAPI..errorCallback) : <code>function</code>
+
+<a name="module_configurationsAPI..getConfiguration"></a>
+
+### configurationsAPI~getConfiguration(name, callback)
 getConfiguration - returns a configuration object with the selected name
 
-**Kind**: global function  
+**Kind**: inner method of <code>[configurationsAPI](#module_configurationsAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name:string | <code>type</code> | the name of the configuration object |
-| callback | <code>type</code> | standard callback function with error (if any) and the configuration object |
+| name | <code>string</code> | the name of the configuration object |
+| callback | <code>configurationCallback</code> | standard callback function with error (if any) and the configuration object |
 
-<a name="saveConfigruation"></a>
+<a name="module_configurationsAPI..saveConfigruation"></a>
 
-## saveConfigruation(name:string, config:any, callback)
+### configurationsAPI~saveConfigruation(name, config, callback)
 saveConfigruation - save or update a configuration object with the selected name
 
-**Kind**: global function  
+**Kind**: inner method of <code>[configurationsAPI](#module_configurationsAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name:string | <code>type</code> | the name of the configuration object |
-| config:any | <code>type</code> | the configuration object |
-| callback | <code>type</code> | standard callback function with error (if any) |
+| name | <code>string</code> | the name of the configuration object |
+| config | <code>any</code> | the configuration object |
+| callback | <code>errorCallback</code> | standard callback function with error (if any) |
 
-<a name="removeConfiguration"></a>
+<a name="module_configurationsAPI..removeConfiguration"></a>
 
-## removeConfiguration(name:string, callback)
+### configurationsAPI~removeConfiguration(name, callback)
 removeConfiguration - removes (if exsists) the configuration object with the selected name
 
-**Kind**: global function  
+**Kind**: inner method of <code>[configurationsAPI](#module_configurationsAPI)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| name:string | <code>type</code> | the name of the configuration object |
-| callback | <code>type</code> | standard callback function with error (if any) |
+| name | <code>string</code> | the name of the configuration object |
+| callback | <code>errorCallback</code> | standard callback function with error (if any) |
+
+<a name="module_configurationsAPI..configurationCallback"></a>
+
+### configurationsAPI~configurationCallback : <code>function</code>
+Callback returning an error and the configuration object
+
+**Kind**: inner typedef of <code>[configurationsAPI](#module_configurationsAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
+| config | <code>any</code> | the configuration object |
+
+<a name="module_configurationsAPI..errorCallback"></a>
+
+### configurationsAPI~errorCallback : <code>function</code>
+Callback returning an error if any
+
+**Kind**: inner typedef of <code>[configurationsAPI](#module_configurationsAPI)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>any</code> | the error, if any |
 
