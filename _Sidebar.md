@@ -9,4 +9,5 @@
    * [Mailer](https://github.com/portalTS/portalTS/wiki/mailerAPI)
    * [Persistence](https://github.com/portalTS/portalTS/wiki/persistenceAPI)
    * [Users](https://github.com/portalTS/portalTS/wiki/usersAPI)
-6. [Tutorials - TODO]()
+6. [Tutorials]()
+   * [Create a new portalTS module - a todoApp](https://github.com/portalTS/portalTS/wiki/todoApp)
