@@ -126,7 +126,7 @@ For the moment, it doesn't do anything then the definition of the todoApp.
 
 In order to see the new template in action, we need to modify the `index.ts` controller. We simply need to render the `todo_index.ejs` template, modifying the arguments of the `cmsAPI.render` function as follows:
 
-``typescript
+```typescript
 cmsAPI.render(req, res, {title: 'Todo List', path:'../../todoModule/views/todo_index'});
 ```
 
