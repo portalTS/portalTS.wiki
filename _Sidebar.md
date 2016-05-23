@@ -3,7 +3,7 @@
 3. [Installation Guide](Installation-Guide)
 4. [Configuration - TODO]()
 5. Modules API:
-   * [CMS](docs/cmsAPI)
+   * [CMS](cmsAPI)
    * [Configurations](https://github.com/portalTS/portalTS/wiki/configurationsAPI)
    * [Logger](https://github.com/portalTS/portalTS/wiki/loggerAPI)
    * [Mailer](https://github.com/portalTS/portalTS/wiki/mailerAPI)
