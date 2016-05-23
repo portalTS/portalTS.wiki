@@ -1,6 +1,6 @@
-1. [Portal Architecture and Module Definition](https://github.com/portalTS/portalTS/wiki/Portal-Architecture-and-Module-Definition)
-2. [Default Modules](https://github.com/portalTS/portalTS/wiki/Default-Modules)
-3. [Installation Guide](https://github.com/portalTS/portalTS/wiki/Installation-Guide)
+1. [Portal Architecture and Module Definition](Portal-Architecture-and-Module-Definition)
+2. [Default Modules](Default-Modules)
+3. [Installation Guide](Installation-Guide)
 4. [Configuration - TODO]()
 5. Modules API:
    * [CMS](https://github.com/portalTS/portalTS/wiki/cmsAPI)
