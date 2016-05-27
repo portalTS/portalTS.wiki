@@ -9,34 +9,26 @@ Redis is necessary to manage user sessions on the different web pages of the por
 
 # Installation Process #
 
-* Install gulp
-
+* Install the portalTS CLI utility
 ```
-npm install -g gulp
-```
-
-* Download the source code, for example:
-```
-wget https://github.com/portalTS/portalTS/archive/master.zip
-unzip master.zip
+npm install -g portalts
 ```
 
-* Install the dependences inside the project directory
+portalts is a simple CLI utility that will help you to create a new portalTS instance. Moreover, it will help you to create new modules!
+
+* Create a new instance of portalTS
 ```
+portalts create <folderName>
+```
+
+
+* Install the dependences
+```
+cd <folderName>
 npm install
 ```
 
-* Install bower dependences
-```
-gulp bower
-```
-
-* Build portalTS:
-
-```
-gulp build
-```
-
+This command will install all the necessary node dependences. Moreover, it will install `gulp` and `bower` globally. Finally, it will automatically run the `gulp bower` and `gulp build` commands. The first command will install the all necessary bower dependencies for each module, while the latter will execute the Typescript compiler, in order to generate all the Javascript files starting from the Typescript source code.
 
 * Run portalTS:
 
