@@ -1,7 +1,7 @@
 1. [Portal Architecture and Module Definition](Portal-Architecture-and-Module-Definition)
 2. [Default Modules](Default-Modules)
 3. [Installation Guide](Installation-Guide)
-4. [Configuration - TODO]()
+4. [Configuration](Configuration)
 5. Modules API:
    * [CMS](cmsAPI)
    * [Configurations](configurationsAPI)
@@ -11,3 +11,4 @@
    * [Users](usersAPI)
 6. [Tutorials]()
    * [Create a new portalTS module - a todoApp](todoApp)
+   * [Change the theme of portalTS](theme)
