@@ -12,7 +12,7 @@ Just to clarify:
 * The Repository module allows you to save small files (<5MB) in the database, in order to distribute them across different front-end nodes of your portalTS installation. This module is perfect to serve static resources, like images, css or javascript files. Since files are saved in the database, it is very easy to updated them or add new files without performing any deploy.
 * The CMS module allows you to manage the different pages and menus, but also allows you to completely modify the templates of web pages. You can modify header, menu and footer templates, but also the login, signup, forgot password and change password pages.
 
-In this tutorial you will use these two modules to drastically change the web portal templates. As basic template, we will use the (this)[http://html5layouts.com/ravalic/] Bootstrap theme, that is free and also very nice :).
+In this tutorial you will use these two modules to drastically change the web portal templates. As basic template, we will use the [this](http://html5layouts.com/ravalic/) Bootstrap theme, that is free and also very nice :).
 
 ## Basic page template
 In portalTS, each portal page is formed by 4 parts:
