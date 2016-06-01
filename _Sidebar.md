@@ -7,6 +7,7 @@
    * [Configurations](configurationsAPI)
    * [Logger](loggerAPI)
    * [Mailer](mailerAPI)
+   * [Repository](repositoryAPI)
    * [Persistence](persistenceAPI)
    * [Users](usersAPI)
 6. [Tutorials]()

@@ -15,6 +15,7 @@ To be loaded in PortalTS, a module must implement a particular interface. Since 
    * [Configurations](configurationsAPI)
    * [Logger](loggerAPI)
    * [Mailer](mailerAPI)
+   * [Repository](repositoryAPI)
    * [Persistence](persistenceAPI)
    * [Users](usersAPI)
 6. [Tutorials]()
