@@ -1,5 +1,14 @@
 # portalTS Configuration
 
+Configuration can be performed directly modifying files or using command line arguments.
+Each command line argument are structured as follows:
+
+```bash
+--arg-name=value
+```
+
+The command line arguments will always override the files configuration.
+
 ## Accessing the database
 It is possible to modify the database access editing the file `config/persistence/config.ts` from the root of portalTS.
 The original file looks like:
@@ -12,6 +21,14 @@ export var config = {
 
 This file exports a `config` object, containing the property `url`. You can format the `url` using the MongoDB convention, as explained [here](https://docs.mongodb.com/manual/reference/connection-string/).
 
+It is also possible to modify the database connection using parameters. In the following, the complete list of arguments for the database is presented.
+
+* `--db=mongodb://localhost/dbname` to specify the complete mongodb connection url
+* `--db-username=user` to specify the username
+* `--db-password=password` to specify the password
+* `--db-database=dbname` to specify the name of the database
+* `--db-host=hostname` to specify the mongodb host
+* `--db-port=port` to specify the mongodb port
 
 ## Logging
 By default, portalTS will write logs on files and on the database. You can modify this configuration editing the `pmodules/logger/loggerAPI.ts` files.
@@ -26,8 +43,19 @@ logger.add(winston.transports.MongoDB, {
 ```
 
 or you can modify the `db` property in order to use a different database ([here](https://docs.mongodb.com/manual/reference/connection-string/) more information on the url format).
+It is possible to modify this property also with the following arguments:
+
+* `--logger-db-disable` to disable the database logging
+* `--logger-db=mongodb://localhost/dbname` to specify the complete mongodb connection url
+* `--logger-db-username=user` to specify the username
+* `--logger-db-password=password` to specify the password
+* `--logger-db-database=dbname` to specify the name of the database
+* `--logger-db-host=hostname` to specify the mongodb host
+* `--logger-db-port=port` to specify the mongodb port
 
 The logging module uses the Winston library to perform logging, so you can edit the file as you prefer, following the Winston documentation, that can be founded [here](https://github.com/winstonjs/winston).
+
+
 
 ## Sending email
 To correctly send emails from your portalTS instance (for example to confirm user registration), you need to configure the Mailer module.
@@ -72,5 +100,9 @@ app.use(expressSession({
 
 You can notice that the `options` object is empty by default.
 
+It is possible to modify the `options` object also using the command line argument `--session-redis`. In this case, it is necessary to encode a JSON object as value of the argument. For example: `--session-redis={\"host\":\"localhost\",\"port\":6379}`.
+
 ## Modify the portalTS HTTP port
 By default, portalTS uses the 8080 port. You can modify this behavior editing the `app.ts` file, editing the definition of the `portNumber` variable.
+
+It is possible to modify the port using the argument `--port=portNumber`.
