@@ -106,3 +106,13 @@ It is possible to modify the `options` object also using the command line argume
 By default, portalTS uses the 8080 port. You can modify this behavior editing the `app.ts` file, editing the definition of the `portNumber` variable.
 
 It is possible to modify the port using the argument `--port=portNumber`.
+
+## Cluster mode
+By default, portalTS is executed as a standard single-process node application. It is possible to execute it in cluster mode, simply specifying the `--cluster` argument. In this case, a number of processes equals to the number of CPUs available will be forked.
+If is possible to customize the number of forked processes by specifying their number in the `cluster` argument. For example, `--cluster=2` will start a clusterized portalTS application with two processes.
+
+## Installation
+PortalTS comes with an Installation module that creates a basic portal installation at the first boot. During this process, the user is asked thought the command line to enter an username and a password to create a new administration user.
+It is possible to bypass the command line steps specifying the username and password with command line arguments. In this case, it is necessary to specify the two following arguments:
+* `--installation-user=<username>` indicates the username of the new user
+* `--installation-password=<password>` indicates the password of the new user
