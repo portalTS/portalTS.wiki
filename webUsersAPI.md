@@ -6,6 +6,7 @@ In this documents the RESTful API exposed by the Users Module are described.
 
 This method returns basic informations of the user performing the request.
 The basic informations include:
+* user id
 * username
 * the user groups, including the name and the id for each group
 
