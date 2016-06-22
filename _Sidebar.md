@@ -2,7 +2,7 @@
 2. [Default Modules](Default-Modules)
 3. [Installation Guide](Installation-Guide)
 4. [Configuration](Configuration)
-5. Modules API:
+5. Modules API (from Node):
    * [CMS](cmsAPI)
    * [Configurations](configurationsAPI)
    * [Logger](loggerAPI)
@@ -10,6 +10,9 @@
    * [Repository](repositoryAPI)
    * [Persistence](persistenceAPI)
    * [Users](usersAPI)
-6. [Tutorials]()
+6. Modules API (RESTful WS):
+  * [Users](webUsersAPI)
+  * [Persistence](webPersistenceAPI)
+7. [Tutorials]()
    * [Create a new portalTS module - a todoApp](todoApp)
    * [Change the theme of portalTS](theme)

@@ -83,7 +83,7 @@ The `isAuth` is a middleware function, defined in the `usersAPI` library. The fu
 
 Remember to rebuild and restart portalTS to see this modification.
 
-## Initialize the AnguarJS app
+## Initialize the AngularJS app
 The next step is to create the AngularJS app, that is the core of the module.
 First of all, we need to install the AngularJS library. We use `bower` to manage the dependencies for front-end application. So, let's init it using the following commands (starting from the root folder of portalTS):
 
