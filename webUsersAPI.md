@@ -18,12 +18,12 @@ GET /users/me
 Response:
 ```json
 {
-    _id: "56bccdd92b16bb8b7c130724",
-    username: "luca.roverelli@gmail.com",
-    groups: [
+    "_id": "56bccdd92b16bb8b7c130724",
+    "username": "luca.roverelli@gmail.com",
+    "groups": [
         {
-            _id: "560eada849d4c0c90c1ad79d",
-            name: "Registered"
+            "_id": "560eada849d4c0c90c1ad79d",
+            "name": "Registered"
         }
     ]
 }

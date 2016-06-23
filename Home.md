@@ -21,6 +21,8 @@ To be loaded in PortalTS, a module must implement a particular interface. Since 
 6. Modules API (RESTful WS):
    * [Users](webUsersAPI)
    * [Persistence](webPersistenceAPI)
-7. [Tutorials]()
+7. Modules API (AngularJS):
+  * [Persistence](angularPersistenceAPI)
+8. [Tutorials]()
    * [Create a new portalTS module - a todoApp](todoApp)
    * [Change the theme of portalTS](theme)
