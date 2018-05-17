@@ -1,5 +1,5 @@
 ### Warning ###
-You need to install NodeJS (> 4.0), MongoDB and Redis!
+You need to install NodeJS (> 4.0), MongoDB (version 3.2!!) and Redis!
 
 #### Why MongoDB? ####
 MongoDB is necessary to store all the data
